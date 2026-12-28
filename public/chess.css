@@ -1,0 +1,260 @@
+.ch-piece {
+  width: 94%;
+  height: 94%;
+  stroke: #211933;
+  fill: #fff8df;
+  color: #493a5a;
+  filter: drop-shadow(0 2px 0 #20163440);
+  flex-shrink: 0;
+}
+.ch-piece.b {
+  fill: #302644;
+  stroke: #18132c;
+  color: #b5a6dd;
+}
+.ch-piece .trim {
+  stroke: currentColor;
+  fill: none;
+}
+.ch-piece .eye {
+  fill: currentColor;
+  stroke: none;
+}
+[dir="rtl"] .view-chess .back svg {
+  transform: rotate(180deg);
+}
+.view-chess header strong {
+  letter-spacing: 0;
+}
+.view-chess section {
+  margin-top: 14px;
+}
+.view-chess article {
+  padding: 18px;
+}
+.view-chess h2 {
+  font-size: 22px;
+}
+.view-chess p {
+  margin: 5px 0 13px;
+  font-size: 14px;
+}
+.ch-line,
+.ch-stats,
+.ch-seat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ch-line + .ch-line {
+  margin-top: 12px;
+}
+.ch-line.me {
+  color: #bdf777;
+}
+.ch-live {
+  background: linear-gradient(125deg, #413078, #312658);
+}
+.ch-live small,
+.ch-stats,
+.ch-live p {
+  color: #ded8f6;
+}
+.ch-stats {
+  margin-top: 14px;
+  padding: 13px 0;
+  background: #20184280;
+  border-radius: 16px;
+  font-size: 13px;
+}
+.ch-stats div {
+  flex: 1;
+  text-align: center;
+}
+.ch-stats div + div {
+  border-inline-start: 1px solid #ffffff25;
+}
+.ch-stats b {
+  display: block;
+  font-size: 22px;
+  color: white;
+}
+.view-chess .ch-start,
+.view-chess article button.primary {
+  width: 100%;
+  min-height: 46px;
+}
+.ch-start {
+  background: #aa8bfe;
+  color: #1a1233;
+  box-shadow: 0 3px #684db7;
+}
+.view-chess nav {
+  margin-bottom: 12px;
+}
+.view-chess nav button {
+  padding: 6px 2px;
+  min-height: 39px;
+}
+.view-chess nav .ch-piece,
+.ch-seat .ch-piece {
+  width: 25px;
+  height: 25px;
+}
+.view-chess nav .ch-piece.b,
+.ch-seat .ch-piece.b,
+.ch-promote .ch-piece.b {
+  stroke: #d5c7f3;
+}
+.ch-match {
+  margin: 12px auto 0;
+  max-width: max(270px, calc(100dvh - 310px));
+}
+.ch-seat {
+  min-height: 44px;
+  justify-content: start;
+  font-size: 15px;
+}
+.ch-seat small {
+  color: #cbc1e6;
+}
+.ch-seat.turn b:first-of-type,
+.ch-status {
+  color: #bdf777;
+}
+.ch-seat [data-clock] {
+  font: 700 19px monospace;
+  padding: 4px 10px;
+  background: #373151;
+  border-radius: 9px;
+  margin-inline-start: auto;
+}
+.ch-seat.turn [data-clock] {
+  background: #bdf777;
+  color: #1d2722;
+}
+.ch-seat.turn [data-clock].low {
+  background: #ff9288;
+}
+.ch-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 3px #473a64,
+    0 10px 30px #0d091e80;
+  margin: 6px 0;
+}
+.ch-grid button {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  padding: 0;
+  border-radius: 0;
+  background: #eee2cb;
+  color: #674e81;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ch-grid button.dark {
+  background: #9780b9;
+  color: #fffaec;
+}
+.ch-grid button.last {
+  background: #d8ed91;
+}
+.ch-grid button.dark.last {
+  background: #9bb968;
+}
+.ch-grid button.check {
+  background: #f07b70;
+}
+.ch-grid button.picked {
+  background: #f8c65d;
+  box-shadow: inset 0 0 0 3px #dc902b;
+}
+.ch-grid button.legal:after,
+.ch-grid button.capture:after {
+  content: "";
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  background: #21173966;
+  border-radius: 50%;
+}
+.ch-grid button.capture:after {
+  width: 90%;
+  height: 90%;
+  background: transparent;
+  box-shadow: inset 0 0 0 4px #bf4e43;
+}
+.ch-grid small {
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  font-size: clamp(8px, 2.3vw, 11px);
+}
+.ch-grid .file {
+  inset: auto 2px 1px auto;
+}
+.ch-history,
+.ch-status,
+.ch-note {
+  text-align: center;
+}
+.ch-status {
+  margin: 8px auto 12px;
+  font-weight: bold;
+}
+.ch-history {
+  color: #c2b7e1;
+  margin-top: 16px;
+  font: 14px monospace;
+  white-space: pre-wrap;
+}
+.ch-match footer button {
+  flex: 1;
+  padding: 7px 3px;
+  min-height: 42px;
+}
+.ch-match footer .ch-promote {
+  padding: 0;
+}
+.ch-promote svg {
+  height: 39px;
+  width: 39px;
+}
+.ch-match .danger {
+  background: #bc405f;
+}
+@media (max-height: 650px) {
+  .ch-match {
+    max-width: max(260px, calc(100dvh - 245px));
+    margin-top: 4px;
+  }
+  .ch-seat {
+    min-height: 34px;
+  }
+  .ch-status {
+    margin: 4px 0 8px;
+  }
+  .ch-history {
+    margin-top: 9px;
+  }
+}
+@media (max-width: 365px) {
+  .view-chess article {
+    padding: 14px;
+  }
+  .view-chess h2 {
+    font-size: 19px;
+  }
+  .ch-seat {
+    gap: 5px;
+    font-size: 13px;
+  }
+}

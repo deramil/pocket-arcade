@@ -1,0 +1,42 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Player data, SQLite journals and backups
+*.sqlite*
+*.db
+*.db-*
+*.sql
+*.bak
+
+# Dependencies, tests and local tools
+node_modules/
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local artwork, comparison captures and development notes
+/.preview/
+/design/
+/arcade-art.md
+/AGENTS.md
+/*.png
+/*.jpg
+/*.webp
+/*.mp4
+/public/garden.png
+/public/kit.png
+/public/kittens.png
+/public/leap.png
+/public/wall.png

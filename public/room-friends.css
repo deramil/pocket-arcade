@@ -1,0 +1,90 @@
+.cf-search {
+  display: flex;
+  align-items: center;
+  margin: 15px 0 10px;
+  gap: 8px;
+}
+.cf input {
+  font: inherit;
+  font-size: 14px;
+  background: #17132f;
+  color: #fff;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #716398;
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 44px;
+}
+.cf input::placeholder {
+  color: #b4aacd;
+}
+.cf input:focus {
+  outline: 2px solid #bdf777;
+}
+.cf-search button,
+.cf-visit {
+  flex-shrink: 0;
+  font-size: 13px;
+  min-height: 44px;
+}
+.cf .cf-create,
+.cf .cf-cancel {
+  width: 100%;
+  font-size: 14px;
+}
+.cf .cf-create {
+  background: #a98bfb;
+  color: #201535;
+  box-shadow: 0 3px #7557b7;
+}
+.cf small {
+  font-size: 12px;
+  color: #d4cbea;
+}
+.cf h2 {
+  font-size: 20px;
+}
+.cf-inbox section,
+.cf-center {
+  background: linear-gradient(130deg, #432c73, #272240);
+}
+.cf-center {
+  text-align: center;
+}
+.cf-center footer {
+  margin-top: 12px;
+}
+.cf-center footer button {
+  flex: 1;
+}
+.cf-time,
+.cf-status {
+  color: #bdf777;
+}
+.cf-center h3 {
+  font-size: 17px;
+}
+.cf-leader {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 14px;
+  background: #342e51;
+}
+.pf-summary h3 {
+  margin: 0 0 14px;
+}
+@media (max-width: 365px) {
+  .cf h2 {
+    font-size: 16px;
+  }
+  .cf-search button,
+  .cf-visit {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .cf-search input {
+    font-size: 13px;
+    padding: 8px;
+  }
+}

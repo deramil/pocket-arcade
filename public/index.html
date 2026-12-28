@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Pocket Arcade</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script>
+      if (location.hash.includes("tgWebAppData"))
+        sessionStorage.arcadeTelegram = "1";
+      else if (performance.getEntriesByType("navigation")[0]?.type !== "reload")
+        sessionStorage.removeItem("arcadeTelegram");
+      if (sessionStorage.arcadeTelegram)
+        document.write(
+          '<script src="https://telegram.org/js/telegram-web-app.js?65"><\/script>',
+        );
+    </script>
+    <link rel="stylesheet" href="/room.css" />
+    <link rel="stylesheet" href="/cats.css" />
+    <link rel="stylesheet" href="/chess.css" />
+    <link rel="stylesheet" href="/chess-review.css" />
+    <link rel="stylesheet" href="/chess-profile.css" />
+    <link rel="stylesheet" href="/room-friends.css" />
+    <link rel="stylesheet" href="/room-online.css" />
+    <link rel="stylesheet" href="/lobby.css" />
+    <link rel="stylesheet" href="/backgammon.css" />
+    <link rel="stylesheet" href="/match-lobby.css" />
+    <link rel="stylesheet" href="/arena.css" />
+    <link rel="stylesheet" href="/cafe.css" />
+    <link rel="stylesheet" href="/hokm.css" />
+    <link rel="stylesheet" href="/ludo.css" />
+    <link rel="preload" href="/arcade.webp" as="image" />
+  </head>
+  <body>
+    <!-- Recolor only the red lacquer in shared backgammon artwork. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="onyx-art" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          .08 .72 .12 0 0
+          .08 .74 .13 0 0
+          .09 .77 .15 0 0
+          5 -10 -1 0 -.15"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+        <feMerge>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode/>
+        </feMerge>
+      </filter>
+    </svg>
+    <main></main>
+    <script type="module" src="/ui.js"></script>
+  </body>
+</html>

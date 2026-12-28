@@ -1,0 +1,468 @@
+@font-face {
+  font-family: Outfit;
+  src: url(/outfit.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Vazir;
+  src: url(/vazirmatn.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+body:has(.view-home, .view-backgammon) {
+  background:
+    radial-gradient(ellipse at 18% 0%, #48287569, transparent 55%),
+    radial-gradient(ellipse at 90% 90%, #21307152, transparent 54%), #100f21;
+  background-attachment: fixed;
+}
+.view-home,
+.view-backgammon {
+  font-family: Outfit, Vazir, Tahoma, sans-serif;
+}
+.view-home {
+  max-width: 1032px;
+  padding-inline: 24px;
+  padding-top: max(26px, env(safe-area-inset-top));
+}
+.arcade-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.21em;
+  font-size: clamp(21px, 4vw, 29px);
+  letter-spacing: -0.04em;
+  font-weight: 850;
+  margin-inline-end: auto;
+}
+[dir="rtl"] .arcade-logo {
+  margin: 0 0 0 auto;
+}
+.arcade-logo span {
+  color: #b392ff;
+}
+.arcade-logo svg {
+  width: 1.75em;
+  margin-right: 0.14em;
+}
+.view-home header {
+  gap: 10px;
+}
+.view-home header :is(label, button) {
+  height: 40px;
+  background: #ffffff0b;
+  border: 1px solid #ffffff20;
+  border-radius: 14px;
+  font-size: 15px;
+  color: #eeeaff;
+}
+.view-home header button {
+  width: 40px;
+  padding: 0;
+}
+.view-home label:focus-within {
+  outline: 2px solid white;
+}
+.view-home select {
+  color: #19152d;
+}
+.view-home nav {
+  margin: 24px 0 22px;
+  border-radius: 0;
+  padding: 0;
+  justify-content: start;
+  background: none;
+  gap: 28px;
+  border-bottom: 1px solid #ffffff1c;
+}
+.view-home nav button {
+  position: relative;
+  flex: none;
+  border-radius: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #aaa7c3;
+  padding: 10px 1px 15px;
+  gap: 9px;
+}
+.view-home nav [aria-pressed="true"] {
+  color: white;
+}
+.view-home nav [aria-pressed="true"] svg {
+  color: #b498ff;
+}
+.view-home nav [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 3px;
+  background: #b595ff;
+  box-shadow: 0 -1px 12px #a68aff77;
+}
+.view-home nav small {
+  background: #8665cd44;
+  padding: 0 6px;
+  border-radius: 6px;
+}
+.game-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.view-home .tile,
+.bg-cover {
+  --accent: #ffdd79;
+  --shade: #0c0d13;
+  --pos: 0%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--shade);
+  border: none;
+  margin: 0;
+}
+.view-home .tile {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding: 5.7%;
+  width: 100%;
+  aspect-ratio: 2;
+  min-height: 220px;
+  box-shadow: 0 13px 25px #0704164d;
+  transition: transform 0.24s;
+}
+.game-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--shade), transparent 58%),
+    url(/arcade.webp) 50% var(--pos) / 100% 300% no-repeat;
+}
+[dir="rtl"] .game-art {
+  transform: scaleX(-1);
+}
+.tile-backgammon .game-art {
+  inset-inline-start: 20%;
+  mask-image: linear-gradient(90deg, transparent, black 28%);
+  background: url(/arcade.webp) 50% 0 / auto 300% no-repeat;
+}
+.view-home .tile-backgammon {
+  background:
+    radial-gradient(ellipse at 45% 120%, #42444d, transparent 58%),
+    linear-gradient(120deg, #08090d, #1d1e26 50%);
+}
+.view-home .tile-chess {
+  --accent: #dccdff;
+  --shade: #1b0864;
+  --pos: 50%;
+}
+.view-home .tile-cats {
+  --accent: #93f8de;
+  --shade: #00364b;
+  --pos: 100%;
+}
+.tile-cats .game-art {
+  background-image:
+    linear-gradient(90deg, #00364b 3%, #00364bde 23%, transparent 55%),
+    url(/arcade.webp);
+}
+.tile::after,
+.bg-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px #ffffff38,
+    inset 0 2px 3px #ffffff14;
+}
+.game-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  background: #130b2866;
+  color: var(--accent);
+  border: 1px solid #ffffff26;
+  border-radius: 9px;
+  padding: 4px 9px;
+  line-height: 1.45;
+}
+.game-badge svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+.game-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: #76f6bf;
+  box-shadow: 0 0 9px #67ffb1;
+}
+.tile-backgammon .game-badge,
+.bg-cover .game-badge {
+  background: var(--accent);
+  color: #542000;
+}
+.tile h2,
+.bg-cover h1 {
+  margin: 10px 0 3px;
+  font-size: 38px;
+  font-weight: 850;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  text-shadow: 0 3px 10px #15032240;
+}
+.tile-backgammon h2 {
+  font-size: 34px;
+}
+.game-info {
+  font-size: 15px;
+  color: #fff;
+  opacity: 0.92;
+  font-weight: 500;
+  text-shadow: 0 1px 4px #0e072681;
+}
+.game-info progress {
+  display: block;
+  margin: 6px 0 0;
+  height: 5px;
+  background: #ffffff40;
+}
+.game-info progress::-webkit-progress-bar {
+  background: transparent;
+}
+.game-info progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.game-info progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.game-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+.game-links button {
+  font-size: 17px;
+  background: var(--accent);
+  color: #22113b;
+  font-weight: 800;
+  border-radius: 14px;
+  height: 44px;
+  padding: 0 26px;
+  box-shadow:
+    0 4px 12px #0a041d38,
+    inset 0 1px 1px #ffffff8a;
+}
+.game-links button:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+}
+.game-links button:first-child:active {
+  transform: none;
+  filter: none;
+  background: white;
+}
+.game-links button:last-child:not(:first-child),
+.tile .favorite {
+  background: #120d29a3;
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff50;
+  padding: 0;
+  width: 44px;
+  position: relative;
+  color: white;
+  box-shadow: none;
+}
+.game-links svg {
+  width: 18px;
+  height: 18px;
+}
+.tile .favorite {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.favorite[aria-pressed="true"] svg {
+  fill: #ff678c;
+  stroke: #ff829e;
+}
+.empty-games {
+  grid-column: 1/-1;
+  text-align: center;
+  padding-top: 9vh;
+}
+.empty-games > svg {
+  color: #c0aaff;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+}
+.empty-games button {
+  margin: auto;
+  background: #ae91ff;
+  color: #201638;
+}
+[dir="rtl"] .tile :is(h2, .game-badge),
+[dir="rtl"] .bg-cover h1 {
+  letter-spacing: normal;
+}
+[dir="rtl"] .tile h2 {
+  line-height: 1.32;
+}
+@media (hover: hover) {
+  .view-home .tile:hover {
+    transform: translateY(-3px);
+  }
+  .view-home button:not(.game-links button:first-child):hover,
+  .view-home label:hover {
+    filter: brightness(1.13);
+  }
+  .game-links button:first-child:hover {
+    background: #fff;
+  }
+  .view-home nav button:hover {
+    color: white;
+  }
+}
+@media (max-width: 920px) {
+  .view-home {
+    max-width: 570px;
+    padding: max(16px, env(safe-area-inset-top)) 16px
+      max(20px, env(safe-area-inset-bottom));
+  }
+  .game-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(12px, 3.8vw, 20px);
+  }
+  .view-home .tile {
+    aspect-ratio: 2;
+    min-height: 0;
+    padding: 5.3%;
+    border-radius: 22px;
+  }
+  .tile-backgammon .game-art {
+    inset: 0;
+    mask-image: none;
+    background:
+      linear-gradient(90deg, #07080dd6, transparent 62%),
+      url(/arcade.webp) 50% 0 / 100% 300% no-repeat;
+  }
+  .view-home nav {
+    margin: 14px 0 16px;
+    gap: 24px;
+  }
+  .view-home nav button {
+    font-size: 15px;
+    padding-bottom: 12px;
+    gap: 7px;
+  }
+  .view-home nav svg {
+    width: 18px;
+  }
+  .tile h2 {
+    font-size: clamp(26px, 8.3vw, 40px);
+    margin: 2.2% 0 0.6%;
+  }
+  .tile-backgammon h2 {
+    font-size: clamp(23px, 6.65vw, 37px);
+  }
+  [dir="rtl"] .tile-backgammon h2 {
+    font-size: clamp(26px, 8.3vw, 40px);
+  }
+  .game-info {
+    font-size: clamp(12px, 3.5vw, 17px);
+  }
+  .game-links {
+    margin-top: 4.7%;
+    gap: 6px;
+  }
+  .game-links button,
+  .game-links button:last-child:not(:first-child) {
+    height: clamp(35px, 10vw, 46px);
+    border-radius: 12px;
+  }
+  .game-links button:last-child:not(:first-child) {
+    width: clamp(35px, 10vw, 46px);
+  }
+  .game-links button {
+    font-size: clamp(14px, 4vw, 18px);
+    padding: 0 5.2vw;
+  }
+  .game-links svg {
+    width: 16px;
+    height: 16px;
+  }
+  .tile .favorite {
+    width: 35px;
+    height: 35px;
+    inset-block-start: 11px;
+    inset-inline-end: 11px;
+  }
+  .favorite svg {
+    width: 18px;
+  }
+  .game-badge {
+    font-size: clamp(10px, 2.7vw, 13px);
+    padding: 3px 7px;
+    border-radius: 7px;
+  }
+  .game-badge svg {
+    width: 13px;
+    height: 13px;
+  }
+  .view-home header {
+    gap: 7px;
+  }
+  .view-home header :is(button, label) {
+    height: 36px;
+    font-size: 13px;
+    border-radius: 12px;
+    padding: 0 9px;
+  }
+  .view-home header button {
+    width: 36px;
+    padding: 0;
+  }
+  .view-home header :is(button, label) svg {
+    width: 18px;
+  }
+}
+@media (max-width: 365px) {
+  .arcade-logo {
+    font-size: 18px;
+  }
+  .view-home {
+    padding-inline: 11px;
+  }
+  .view-home nav {
+    margin-top: 6px;
+  }
+  .game-links {
+    margin-top: 3%;
+  }
+  .game-info progress {
+    margin-top: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view-home .tile {
+    transition: none;
+  }
+}
