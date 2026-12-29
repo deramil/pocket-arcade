@@ -50,7 +50,7 @@ The bot uses long polling. Remove any existing webhook and stop other pollers fo
 
 ## Development
 
-The browser client uses HTML, CSS and JavaScript modules. [Nobat.js v0.1.0](https://github.com/deramil/nobat.js/tree/v0.1.0) provides the room service, clocks and WebSocket transport. The server keeps game rules and Telegram identities here. The browser loads the client from the same installed package at `/nobat-client.js`. `npm ci` installs the pinned GitHub dependency.
+The browser client uses HTML, CSS and JavaScript modules. [Nobat.js v0.2.0](https://github.com/deramil/nobat.js/tree/v0.2.0) provides the room service, clocks and WebSocket transport. The server keeps game rules and Telegram identities here. The browser loads the client from the same installed package at `/nobat-client.js`. `npm ci` installs the pinned GitHub dependency. Pocket Arcade passes its SQLite connection to Nobat so ratings, game history and room changes share the same database.
 
 ```sh
 npm test

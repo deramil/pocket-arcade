@@ -70,7 +70,7 @@ export function createRooms(
   };
 
   const rooms = createNobatRooms({
-    db,
+    storage: { type: "sqlite", client: db },
     now,
     games,
     decode,

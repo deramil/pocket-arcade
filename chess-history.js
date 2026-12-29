@@ -42,6 +42,13 @@ export function createHistory(db) {
       insert.run(g[c].id, "match-" + g.id, g.endedAt ?? g.at, g.id);
   }
 
+  // Keep the prepared statement alive for as long as its SQLite iterators.
+  const profileRows = db.prepare(`
+    SELECT h.played_at, h.match_id, coalesce(g.data,h.practice) AS data
+    FROM chess_history h LEFT JOIN rooms g ON g.id=h.match_id
+    WHERE h.owner=? ORDER BY h.match_id
+  `);
+
   function profile(owner, mode) {
     const counts = () => ({ wins: 0, losses: 0, draws: 0, unfinished: 0 });
     const ranked = counts(),
@@ -49,15 +56,7 @@ export function createHistory(db) {
       ratings = [];
     // Use the saved pre-game rating and the signed delta for this seat.
     // Match IDs preserve playing order even if the server clock was adjusted.
-    const rows = db
-      .prepare(
-        `
-      SELECT h.played_at, h.match_id, coalesce(g.data,h.practice) AS data
-      FROM chess_history h LEFT JOIN rooms g ON g.id=h.match_id
-      WHERE h.owner=? ORDER BY h.match_id
-    `,
-      )
-      .iterate(owner);
+    const rows = profileRows.iterate(owner);
     for (const row of rows) {
       const game = JSON.parse(row.data);
       const live = row.match_id !== null;
