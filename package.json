@@ -13,6 +13,7 @@
     "node": ">=23.11"
   },
   "dependencies": {
+    "@deramil/nobat": "https://codeload.github.com/deramil/Nobat.js/tar.gz/refs/tags/v0.1.0",
     "chess.js": "^1.4.0",
     "stockfish": "17.1.0",
     "ws": "^8.23.4"

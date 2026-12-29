@@ -83,7 +83,13 @@ export function chessAdapter(db) {
     };
   }
 
-  function lobby({ id, elo, played, pool }, cursor, mode) {
+  function lobby({ id, elo, played, pool }, { action, cursor, mode }) {
+    mode =
+      action === "profile"
+        ? ["ranked", "bot"].includes(mode)
+          ? mode
+          : "all"
+        : undefined;
     const top = db
       .prepare(
         "SELECT id,elo FROM room_players WHERE pool=? AND played>0 ORDER BY elo DESC,id LIMIT 10",
@@ -107,7 +113,11 @@ export function chessAdapter(db) {
     finish,
     lobby,
     visit,
-    practice: history.practice,
+    queries: ["profile", "history"],
+    extra: (id, body) =>
+      body.action === "savePractice"
+        ? { saved: !!history.practice(id, body.record) }
+        : undefined,
     stats: ({ elo, played }) => ({ elo, played }),
     distance: (p, q) => Math.abs(p.elo - q.elo),
     seat: (p) => ({ elo: p.elo }),

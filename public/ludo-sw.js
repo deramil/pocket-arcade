@@ -1,6 +1,6 @@
 // Only Ludo's static files have an offline fallback. Always try the server
 // first. Never cache logins, API replies, links or other game sessions.
-const cacheName = "pocket-ludo-v5";
+const cacheName = "pocket-ludo-v6";
 const shell = "/ludo-offline.html";
 const files = [
   shell,
@@ -20,6 +20,7 @@ const files = [
   "/outfit.woff2",
   "/vazirmatn.woff2",
   "/room-client.js",
+  "/nobat-client.js",
   "/room-chat.js",
   "/match-settings.js",
   "/backgammon-sound.js",

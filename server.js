@@ -168,6 +168,10 @@ const assets = new Map(
   ]),
 );
 assets.set(
+  "/nobat-client.js",
+  readFileSync(new URL(import.meta.resolve("@deramil/nobat/client"))),
+);
+assets.set(
   "/chess.js",
   readFileSync(
     new URL("./node_modules/chess.js/dist/esm/chess.js", import.meta.url),

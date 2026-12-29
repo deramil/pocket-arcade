@@ -50,7 +50,7 @@ The bot uses long polling. Remove any existing webhook and stop other pollers fo
 
 ## Development
 
-The browser client uses HTML, CSS and JavaScript modules. The Node.js server validates online moves, stores game state in SQLite and sends live updates over WebSockets.
+The browser client uses HTML, CSS and JavaScript modules. [Nobat.js v0.1.0](https://github.com/deramil/nobat.js/tree/v0.1.0) provides the room service, clocks and WebSocket transport. The server keeps game rules and Telegram identities here. The browser loads the client from the same installed package at `/nobat-client.js`. `npm ci` installs the pinned GitHub dependency.
 
 ```sh
 npm test
